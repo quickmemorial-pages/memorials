@@ -834,14 +834,11 @@ The moment you give up is the moment you let somebody else win.</div>
 
       
 
-      <div class="family-section family-section-locked">
-        <h2>Family</h2>
-        <p class="family-locked-note">Add a family tree by upgrading this memorial &mdash; see who&rsquo;s survived by whom, at a glance.</p>
-      </div>
+      
 
       
 
-      <div id="remember-archive-banner" class="remember-banner" aria-live="polite"></div>
+      
 
       <div class="candle-section">
         <div class="candle-container-center">
@@ -869,9 +866,16 @@ The moment you give up is the moment you let somebody else win.</div>
 
       <div class="guestbook-section">
         <h2>📝 Guestbook</h2>
-        <p class="guestbook-subtitle">Guestbook messages are view-only on the Remember plan</p>
+        <p class="guestbook-subtitle">Share a memory or message of love</p>
 
-        <div class="guestbook-readonly">Upgrade to Honor, Cherish, or Forever if you want visitors to leave guestbook messages.</div>
+        <div id="gb-form" class="guestbook-form">
+              <input type="text" id="gb-name" placeholder="Your Name" maxlength="100" />
+              <div class="textarea-wrapper">
+                <textarea id="gb-message" rows="4" placeholder="Write a memory, a story, or a message for the family..." maxlength="2000" oninput="updateCharCount()"></textarea>
+                <span id="gb-char-count" class="char-count">0 / 2,000</span>
+              </div>
+              <button id="gb-submit" class="btn" onclick="submitGuestbook()">Leave a Message</button>
+            </div>
 
         <div id="gb-entries" class="guestbook-entries"></div>
         <div id="gb-load-more-wrap" style="text-align:center;margin-top:16px;display:none;">
@@ -1269,7 +1273,7 @@ The moment you give up is the moment you let somebody else win.</div>
       fetch('https://www.quickmemorial.com/api/views/f46b4b27-b58a-4087-ab2a-bfcf7f9970f0', { method: 'POST' }).catch(function() {});
     }
 
-    updateRememberArchiveBanner();
+    
     loadCandleCount();
     recordPageview();
   </script>
