@@ -828,8 +828,16 @@ The moment you give up is the moment you let somebody else win.</div>
 
       
 
-      <div class="gallery gallery-single"><div class="photo-wrapper" onclick="openLightbox(0)">
+      <div class="gallery gallery-multi"><div class="photo-wrapper" onclick="openLightbox(0)">
               <img src="./photos/0.jpg" alt="Photo 1 of Charless Lee Bryant" loading="lazy" />
+            </div><div class="photo-wrapper" onclick="openLightbox(1)">
+              <img src="./photos/1.jpg" alt="Photo 2 of Charless Lee Bryant" loading="lazy" />
+            </div><div class="photo-wrapper" onclick="openLightbox(2)">
+              <img src="./photos/2.jpg" alt="Photo 3 of Charless Lee Bryant" loading="lazy" />
+            </div><div class="photo-wrapper" onclick="openLightbox(3)">
+              <img src="./photos/3.jpg" alt="Photo 4 of Charless Lee Bryant" loading="lazy" />
+            </div><div class="photo-wrapper" onclick="openLightbox(4)">
+              <img src="./photos/4.jpg" alt="Photo 5 of Charless Lee Bryant" loading="lazy" />
             </div></div>
 
       
@@ -917,16 +925,16 @@ The moment you give up is the moment you let somebody else win.</div>
   </div>
 
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    
+    <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation();prevPhoto()" aria-label="Previous photo">&#8249;</button>
     <img id="lightbox-img" src="" alt="Full size photo" onclick="event.stopPropagation()" />
-    
+    <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation();nextPhoto()" aria-label="Next photo">&#8250;</button>
   </div>
 
   <script>
     
 
     // ── Lightbox slideshow ────────────────────────────────
-    const memorialPhotos = ["./photos/0.jpg"];
+    const memorialPhotos = ["./photos/0.jpg","./photos/1.jpg","./photos/2.jpg","./photos/3.jpg","./photos/4.jpg"];
     let currentPhotoIndex = 0;
     function showPhoto(index) {
       if (!memorialPhotos.length) return;
